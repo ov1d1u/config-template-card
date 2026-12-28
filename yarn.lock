@@ -625,7 +625,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@noble/hashes@npm:^2.4.0":
+"@noble/hashes@npm:^2.5.1":
   version: 2.5.1
   resolution: "@noble/hashes@npm:2.5.1"
   checksum: 10c0/bfaff549b81b7e8f3c16fc8c4fd38d6c98f5e126d4f3c790c1f991a6f112a45185c5fcb625520a5fb318720941aa10ca596f7dead2f2ff13b8bc8e466fa91d5f
@@ -2788,20 +2788,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ha-nunjucks@npm:^1.7.9":
-  version: 1.7.9
-  resolution: "ha-nunjucks@npm:1.7.9"
+"ha-nunjucks@npm:^1.8.0":
+  version: 1.8.0
+  resolution: "ha-nunjucks@npm:1.8.0"
   dependencies:
-    "@noble/hashes": "npm:^2.4.0"
+    "@noble/hashes": "npm:^2.5.1"
     buffer: "npm:^6.0.3"
-    home-assistant-js-websocket: "npm:^9.6.0"
+    home-assistant-js-websocket: "npm:^9.11.0"
     mersenne-twister: "npm:^1.1.0"
     nunjucks: "npm:^3.2.4"
     python-struct: "npm:^1.1.3"
     slugify: "npm:^1.6.9"
     stream: "npm:stream-browserify@^3.0.0"
     ts-py-datetime: "npm:^0.10.0"
-  checksum: 10c0/765f3bef595f2bbca8fb71fc236e443a4234780978f660d1e33259b50689c62a2102efca75d0dc278793cdb299994d8e8ae7a2b3ba9c2cfa23cef2e6e7a69615
+  checksum: 10c0/9b80825a3ab0a938261351a8e6c46319b5073fd93b96179f47b7809cc3151b12697b8f94ec94914327beabea1b130f7ab4038dfc3a1d898867896b6b25d25f47
   languageName: node
   linkType: hard
 
@@ -2866,6 +2866,13 @@ __metadata:
   version: 9.6.0
   resolution: "home-assistant-js-websocket@npm:9.6.0"
   checksum: 10c0/92973a99c21efbd15e093f12ebc7797d1d86a305246e2a6cbe5cd7d980fa916c216ffb3459a9aa17c23adf7339773a176c99783386b6fb5688972bad3107ab7b
+  languageName: node
+  linkType: hard
+
+"home-assistant-js-websocket@npm:^9.11.0":
+  version: 9.11.0
+  resolution: "home-assistant-js-websocket@npm:9.11.0"
+  checksum: 10c0/f7a9d2114aa16ea518f31193205668adc7938ed1ed48b65a860191b0d86ac2d3f6c1c9603403f6a050257f4a18182fe7fef8d6bfcfecf26704dea0501ca763a9
   languageName: node
   linkType: hard
 
@@ -3817,7 +3824,7 @@ __metadata:
     eslint-config-prettier: "npm:^10.1.8"
     eslint-plugin-import: "npm:^2.32.0"
     eslint-plugin-prettier: "npm:^5.5.5"
-    ha-nunjucks: "npm:^1.7.9"
+    ha-nunjucks: "npm:^1.8.0"
     home-assistant-js-websocket: "npm:9.6.0"
     jsdom: "npm:^28.1.0"
     lit: "npm:^3.3.2"
