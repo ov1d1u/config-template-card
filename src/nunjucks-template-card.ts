@@ -2,7 +2,7 @@ import { LitElement, css, html, type TemplateResult, type PropertyValues } from 
 import { customElement, property, state } from 'lit/decorators.js';
 import { computeCardSize } from 'custom-card-helpers';
 import type { HomeAssistant, LovelaceCard } from 'custom-card-helpers';
-import { hasTemplate, renderTemplate } from 'ha-nunjucks';
+import { REGISTRY_UPDATED, hasTemplate, renderTemplate } from 'ha-nunjucks';
 
 import type {
   CardHelpers,
@@ -410,8 +410,27 @@ export class NunjucksTemplateCard extends LitElement {
     }
   }
 
+  /**
+   * ha-nunjucks loads labels, integrations and repairs issues when a template first needs them, and
+   * renders those templates empty until then. Evaluate everything again once they arrive.
+   */
+  private _handleRegistryUpdated = () => {
+    this._contextCache = undefined;
+    this._statics = undefined;
+    // Goes through `_helpers` because shouldUpdate skips updates without a relevant change.
+    this.requestUpdate('_helpers');
+  };
+
+  public connectedCallback(): void {
+    super.connectedCallback();
+    window.addEventListener(REGISTRY_UPDATED, this._handleRegistryUpdated);
+    // The registries may have arrived before the card was added, for example after getCardSize.
+    this._handleRegistryUpdated();
+  }
+
   public disconnectedCallback(): void {
     super.disconnectedCallback();
+    window.removeEventListener(REGISTRY_UPDATED, this._handleRegistryUpdated);
     this._specialEntities.forEach((unsubscribe) => unsubscribe());
     this._specialEntities.clear();
     if (this._updateTimer) window.clearTimeout(this._updateTimer);

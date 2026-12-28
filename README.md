@@ -231,7 +231,7 @@ A badge uses `element` with the badge's element name (`custom:hui-entity-badge` 
 
 ## Static variables
 
-`staticVariables` work like `variables`, but are evaluated only once: the first time Home Assistant data is available after the card loads, and again only when the card's configuration changes. Use them for values that don't change, or are expensive to compute:
+`staticVariables` work like `variables`, but are evaluated only once: the first time Home Assistant data is available after the card loads, and again only when the card's configuration changes, the card is added back to the page, or Home Assistant's labels, integrations or repairs data loads or changes. Use them for values that don't change, or are expensive to compute:
 
 ```yaml
 type: custom:nunjucks-template-card

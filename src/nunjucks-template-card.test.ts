@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { REGISTRY_UPDATED } from 'ha-nunjucks';
 
 import { NunjucksTemplateCard } from './nunjucks-template-card';
 
@@ -439,6 +440,30 @@ describe('special entity subscriptions', () => {
 
     card.remove();
     expect(unsubscribe).toHaveBeenCalledOnce();
+  });
+});
+
+describe('ha-nunjucks registries', () => {
+  it('evaluates templates and static variables again when a registry arrives', async () => {
+    const { card, create, lastConfig } = setup({
+      staticVariables: { S: "{{ label_name('fav') }}" },
+      ...cardWith({ live: "[{{ label_name('fav') }}]", fixed: '[{{ S }}]' }),
+    });
+    const registries = (window as unknown as { haNunjucks: { labelRegistry: unknown } }).haNunjucks;
+    registries.labelRegistry = { initialized: true, labelId: {}, name2LabelId: {} };
+    document.body.appendChild(card);
+    await card.updateComplete;
+    expect(lastConfig()).toMatchObject({ live: '[]', fixed: '[]' });
+
+    registries.labelRegistry = { initialized: true, labelId: { fav: { name: 'Favourite' } }, name2LabelId: {} };
+    window.dispatchEvent(new Event(REGISTRY_UPDATED));
+    await card.updateComplete;
+    expect(lastConfig()).toMatchObject({ live: '[Favourite]', fixed: '[Favourite]' });
+
+    window.dispatchEvent(new Event(REGISTRY_UPDATED));
+    await card.updateComplete;
+    expect(create).toHaveBeenCalledTimes(2);
+    card.remove();
   });
 });
 
