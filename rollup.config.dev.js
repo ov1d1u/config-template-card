@@ -1,20 +1,31 @@
-import resolve from 'rollup-plugin-node-resolve';
-import commonjs from 'rollup-plugin-commonjs';
-import typescript from 'rollup-plugin-typescript2';
+import resolve from '@rollup/plugin-node-resolve';
+import commonjs from '@rollup/plugin-commonjs';
+import esbuild from 'rollup-plugin-esbuild';
 import serve from 'rollup-plugin-serve';
 import json from '@rollup/plugin-json';
+import { downlevel } from './rollup.downlevel.js';
+
+const onwarn = (warning, warn) => {
+  if (warning.code === 'THIS_IS_UNDEFINED' && warning.id?.includes('/node_modules/')) {
+    return;
+  }
+
+  warn(warning);
+};
 
 export default {
-  input: ['src/nunjucks-template-card.ts'],
+  input: 'src/nunjucks-template-card.ts',
   output: {
-    dir: './dist',
+    file: './dist/nunjucks-template-card.js',
     format: 'es',
+    inlineDynamicImports: true,
   },
   plugins: [
     resolve({ browser: true, preferBuiltins: false }),
     commonjs(),
-    typescript(),
+    esbuild({ target: 'es2022' }),
     json(),
+    downlevel(),
     serve({
       contentBase: './dist',
       host: '0.0.0.0',
@@ -22,7 +33,20 @@ export default {
       allowCrossOrigin: true,
       headers: {
         'Access-Control-Allow-Origin': '*',
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        'Pragma': 'no-cache',
+        'Expires': '0',
       },
     }),
-  ], treeshake: false,
+  ],
+  watch: {
+    include: 'src/**',
+    exclude: 'node_modules/**',
+    buildDelay: 500,
+    chokidar: {
+      usePolling: true,  // Required for reliable file detection on Docker volume mounts
+      interval: 1000,
+    },
+  },
+  onwarn,
 };
